@@ -1,0 +1,12 @@
+project structure
+theme of the application
+assets and fonts
+splash page
+Get Started page
+Choose Mode page
+Choose Mode Logic
+Login/ Sign up page
+Login page
+Signup page
+Firebase setup
+
