@@ -1,17 +1,2 @@
-# spotify_clone
-
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+# Spotify-clone-flutter
+Cross-platform streaming mobile application built with Flutter and Dart Designed to replicate Spotify’s signature dark-mode interface, the app features smooth animations, playlist browsing, search functionality, and custom audio playback controls. This project demonstrates clean UI architecture, responsive layouts, and state management in Flutter.
