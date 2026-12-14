@@ -1,6 +1,10 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:spotify_clone/common/widgets/basic_app_button.dart';
+import 'package:spotify_clone/core/usecase/auth/signin.dart';
 import 'package:spotify_clone/core/configs/theme/app_colors.dart';
+import 'package:spotify_clone/data/models/repository/sources/auth/signin_req.dart';
+import 'package:spotify_clone/service_locator.dart';
 
 class SigninPage extends StatefulWidget {
   const SigninPage({super.key});
@@ -13,6 +17,7 @@ class _SigninPageState extends State<SigninPage> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  bool _isSubmitting = false;
 
   @override
   void dispose() {
@@ -57,18 +62,8 @@ class _SigninPageState extends State<SigninPage> {
                 ),
                 const SizedBox(height: 32),
                 BasicAppButton(
-                  title: 'Sign in',
-                  onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            'Connect an authentication service to sign in.',
-                          ),
-                        ),
-                      );
-                    }
-                  },
+                  title: _isSubmitting ? 'Signing in…' : 'Sign in',
+                  onPressed: _isSubmitting ? () {} : _submit,
                 ),
               ],
             ),
@@ -76,6 +71,37 @@ class _SigninPageState extends State<SigninPage> {
         ),
       ),
     );
+  }
+
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _isSubmitting = true);
+    try {
+      await s1<SigninUseCase>().call(
+        SigninReq(
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+        ),
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Signed in successfully.')));
+    } on FirebaseAuthException catch (error) {
+      if (!mounted) return;
+      final message = switch (error.code) {
+        'invalid-credential' ||
+        'wrong-password' ||
+        'user-not-found' => 'Email or password is incorrect.',
+        'too-many-requests' => 'Too many attempts. Try again later.',
+        'network-request-failed' => 'Check your internet connection.',
+        _ => error.message ?? 'Could not sign in. Please try again.',
+      };
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
   }
 
   Widget _field({

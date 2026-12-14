@@ -9,4 +9,8 @@ Login/ Sign up page
 Login page
 Signup page
 Firebase setup
+Auth Domain Layer
+Auth Data Layer
+Service Locator
+Using Auth Use cases
 

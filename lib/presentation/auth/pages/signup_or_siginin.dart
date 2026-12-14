@@ -36,7 +36,7 @@ class SignupOrSigninPage extends StatelessWidget {
 
           Align(
             alignment: Alignment.bottomLeft,
-            child: Image.asset(AppImages.AuthBG),
+            child: Image.asset(AppImages.authBG),
           ),
 
           SafeArea(
