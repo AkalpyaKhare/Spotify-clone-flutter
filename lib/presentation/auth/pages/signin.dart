@@ -1,10 +1,7 @@
-import 'package:firebase_auth/firebase_auth.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:spotify_clone/common/widgets/basic_app_button.dart';
-import 'package:spotify_clone/core/usecase/auth/signin.dart';
 import 'package:spotify_clone/core/configs/theme/app_colors.dart';
-import 'package:spotify_clone/data/models/repository/sources/auth/signin_req.dart';
-import 'package:spotify_clone/service_locator.dart';
 
 class SigninPage extends StatefulWidget {
   const SigninPage({super.key});
@@ -17,13 +14,58 @@ class _SigninPageState extends State<SigninPage> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  bool _isSubmitting = false;
+
+  bool _obscurePassword = true;
 
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
+  }
+
+  Widget _field({
+    required TextEditingController controller,
+    required String label,
+    TextInputType? keyboardType,
+    bool obscureText = false,
+    Widget? suffixIcon,
+  }) {
+    return TextFormField(
+      controller: controller,
+      keyboardType: keyboardType,
+      obscureText: obscureText,
+      style: const TextStyle(
+        color: Colors.white,
+        fontSize: 15,
+      ),
+      decoration: InputDecoration(
+        labelText: label,
+        labelStyle: const TextStyle(
+          color: Colors.white70,
+        ),
+        filled: true,
+        fillColor: const Color(0xFF242424),
+        suffixIcon: suffixIcon,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: 20,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(
+            color: Colors.white24,
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(
+            color: AppColors.primary,
+            width: 1.5,
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -33,98 +75,178 @@ class _SigninPageState extends State<SigninPage> {
       appBar: AppBar(
         backgroundColor: AppColors.darkBackground,
         foregroundColor: Colors.white,
-        title: const Text('Sign in'),
+        elevation: 0,
+        title: const Text(
+          'Sign in',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(28),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 28,
+            vertical: 32,
+          ),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                const SizedBox(height: 25),
+
+                // Spotify Logo
+                const Icon(
+                  Icons.music_note_rounded,
+                  color: AppColors.primary,
+                  size: 65,
+                ),
+
+                const SizedBox(height: 24),
+
+                const Text(
+                  'Welcome back.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 30,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                const Text(
+                  'Sign in to continue listening to your music.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white60,
+                    fontSize: 14,
+                  ),
+                ),
+
+                const SizedBox(height: 45),
+
+                const Text(
+                  'Email address',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
                 _field(
                   controller: _emailController,
-                  label: 'Email address',
+                  label: 'Enter your email',
                   keyboardType: TextInputType.emailAddress,
-                  validator: (value) => value == null || !value.contains('@')
-                      ? 'Enter a valid email address'
-                      : null,
                 ),
-                const SizedBox(height: 20),
+
+                const SizedBox(height: 25),
+
+                const Text(
+                  'Password',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
                 _field(
                   controller: _passwordController,
-                  label: 'Password',
-                  obscureText: true,
-                  validator: (value) => value == null || value.isEmpty
-                      ? 'Enter your password'
-                      : null,
+                  label: 'Enter your password',
+                  obscureText: _obscurePassword,
+                  suffixIcon: IconButton(
+                    onPressed: () {
+                      setState(() {
+                        _obscurePassword = !_obscurePassword;
+                      });
+                    },
+                    icon: Icon(
+                      _obscurePassword
+                          ? Icons.visibility_off
+                          : Icons.visibility,
+                      color: Colors.white60,
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 32),
+
+                const SizedBox(height: 15),
+
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () {},
+                    child: const Text(
+                      'Forgot password?',
+                      style: TextStyle(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 25),
+
                 BasicAppButton(
-                  title: _isSubmitting ? 'Signing in…' : 'Sign in',
-                  onPressed: _isSubmitting ? () {} : _submit,
+                  title: 'Sign in',
+                  onPressed: () {},
+                ),
+
+                const SizedBox(height: 30),
+
+                Row(
+                  children: [
+                    const Expanded(
+                      child: Divider(color: Colors.white24),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 15,
+                      ),
+                      child: Text(
+                        'OR',
+                        style: TextStyle(
+                          color: Colors.white54,
+                        ),
+                      ),
+                    ),
+                    const Expanded(
+                      child: Divider(color: Colors.white24),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 30),
+
+                Center(
+                  child: RichText(
+                    text: const TextSpan(
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 14,
+                      ),
+                      children: [
+                        TextSpan(text: "Don't have an account? "),
+                        TextSpan(
+                          text: 'Sign up',
+                          style: TextStyle(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-
-  Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
-    setState(() => _isSubmitting = true);
-    try {
-      await s1<SigninUseCase>().call(
-        SigninReq(
-          email: _emailController.text.trim(),
-          password: _passwordController.text,
-        ),
-      );
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Signed in successfully.')));
-    } on FirebaseAuthException catch (error) {
-      if (!mounted) return;
-      final message = switch (error.code) {
-        'invalid-credential' ||
-        'wrong-password' ||
-        'user-not-found' => 'Email or password is incorrect.',
-        'too-many-requests' => 'Too many attempts. Try again later.',
-        'network-request-failed' => 'Check your internet connection.',
-        _ => error.message ?? 'Could not sign in. Please try again.',
-      };
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(message)));
-    } finally {
-      if (mounted) setState(() => _isSubmitting = false);
-    }
-  }
-
-  Widget _field({
-    required TextEditingController controller,
-    required String label,
-    required String? Function(String?) validator,
-    TextInputType? keyboardType,
-    bool obscureText = false,
-  }) {
-    return TextFormField(
-      controller: controller,
-      keyboardType: keyboardType,
-      obscureText: obscureText,
-      validator: validator,
-      style: const TextStyle(color: Colors.white),
-      decoration: InputDecoration(
-        labelText: label,
-        labelStyle: const TextStyle(color: Colors.white70),
-        enabledBorder: const OutlineInputBorder(
-          borderSide: BorderSide(color: Colors.white38),
-        ),
-        focusedBorder: const OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.primary),
         ),
       ),
     );

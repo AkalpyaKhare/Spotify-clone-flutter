@@ -1,7 +1,9 @@
-import 'package:spotify_clone/data/models/repository/sources/auth/create_user_req.dart';
+import 'package:dartz/dartz.dart';
+import 'package:spotify_clone/data/models/auth/create_user_req.dart';
+import 'package:spotify_clone/data/models/auth/signin_req.dart';
 
 abstract class AuthRepository {
-  Future<void> signup(CreateUserReq request);
+  Future<Either> signup(CreateUserReq CreateUserReq );
 
-  Future<void> signin({required String email, required String password});
+  Future<void> signin();
 }

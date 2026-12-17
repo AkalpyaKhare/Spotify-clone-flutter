@@ -1,24 +1,26 @@
-import 'package:material_ui/material_ui.dart';
 
-class ThemeCubit extends ChangeNotifier {
-  ThemeMode state = ThemeMode.system;
+import 'package:material_ui/material_ui.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
+
+class ThemeCubit extends HydratedCubit<ThemeMode> {
+  ThemeCubit() : super(ThemeMode.system);
 
   void updateTheme(ThemeMode themeMode) {
-    state = themeMode;
-    notifyListeners();
+    emit(themeMode);
   }
 
-  static ThemeCubit of(BuildContext context) {
-    final scope = context.dependOnInheritedWidgetOfExactType<ThemeCubitScope>();
-    assert(scope != null, 'ThemeCubitScope is missing above this context.');
-    return scope!.notifier!;
+  @override
+  ThemeMode? fromJson(Map<String, dynamic> json) {
+    return ThemeMode.values.firstWhere(
+      (mode) => mode.name == json['themeMode'],
+      orElse: () => ThemeMode.system,
+    );
   }
-}
 
-class ThemeCubitScope extends InheritedNotifier<ThemeCubit> {
-  const ThemeCubitScope({
-    super.key,
-    required ThemeCubit notifier,
-    required super.child,
-  }) : super(notifier: notifier);
+  @override
+  Map<String, dynamic>? toJson(ThemeMode state) {
+    return {
+      'themeMode': state.name,
+    };
+  }
 }

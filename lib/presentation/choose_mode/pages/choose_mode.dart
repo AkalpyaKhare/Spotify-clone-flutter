@@ -1,7 +1,10 @@
+
 import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 import 'package:spotify_clone/presentation/auth/pages/signup_or_siginin.dart';
 import 'package:spotify_clone/presentation/choose_mode/bloc/theme_cubit.dart';
 
@@ -20,22 +23,32 @@ class ChooseModePage extends StatelessWidget {
       body: Stack(
         children: [
           Positioned.fill(
-            child: Image.asset(AppImages.chooseModeBG, fit: BoxFit.cover),
+            child: Image.asset(
+              AppImages.chooseModeBG,
+              fit: BoxFit.cover,
+            ),
           ),
 
           Positioned.fill(
-            child: ColoredBox(color: Colors.black.withValues(alpha: 0.15)),
+            child: ColoredBox(
+              color: Colors.black.withValues(alpha: 0.15),
+            ),
           ),
 
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 40),
+            padding: const EdgeInsets.symmetric(
+              vertical: 40,
+              horizontal: 40,
+            ),
             child: Column(
               children: [
                 Align(
                   alignment: Alignment.topCenter,
                   child: SvgPicture.asset(AppVectors.logo),
                 ),
+
                 const Spacer(),
+
                 const Text(
                   'Choose Mode',
                   style: TextStyle(
@@ -44,7 +57,9 @@ class ChooseModePage extends StatelessWidget {
                     fontSize: 18,
                   ),
                 ),
+
                 const SizedBox(height: 40),
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -52,11 +67,16 @@ class ChooseModePage extends StatelessWidget {
                       children: [
                         GestureDetector(
                           onTap: () {
-                            ThemeCubit.of(context).updateTheme(ThemeMode.dark);
+                            context.read<ThemeCubit>().updateTheme(
+                              ThemeMode.dark,
+                            );
                           },
                           child: ClipOval(
                             child: BackdropFilter(
-                              filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                              filter: ImageFilter.blur(
+                                sigmaX: 10,
+                                sigmaY: 10,
+                              ),
                               child: Container(
                                 height: 80,
                                 width: 80,
@@ -73,7 +93,9 @@ class ChooseModePage extends StatelessWidget {
                             ),
                           ),
                         ),
+
                         const SizedBox(height: 15),
+
                         const Text(
                           'Dark Mode',
                           style: TextStyle(
@@ -84,16 +106,23 @@ class ChooseModePage extends StatelessWidget {
                         ),
                       ],
                     ),
+
                     const SizedBox(width: 40),
+
                     Column(
                       children: [
                         GestureDetector(
                           onTap: () {
-                            ThemeCubit.of(context).updateTheme(ThemeMode.light);
+                            context.read<ThemeCubit>().updateTheme(
+                              ThemeMode.light,
+                            );
                           },
                           child: ClipOval(
                             child: BackdropFilter(
-                              filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                              filter: ImageFilter.blur(
+                                sigmaX: 10,
+                                sigmaY: 10,
+                              ),
                               child: Container(
                                 height: 80,
                                 width: 80,
@@ -110,7 +139,9 @@ class ChooseModePage extends StatelessWidget {
                             ),
                           ),
                         ),
+
                         const SizedBox(height: 15),
+
                         const Text(
                           'Light Mode',
                           style: TextStyle(
@@ -123,7 +154,9 @@ class ChooseModePage extends StatelessWidget {
                     ),
                   ],
                 ),
+
                 const SizedBox(height: 50),
+
                 BasicAppButton(
                   onPressed: () {
                     Navigator.push(
